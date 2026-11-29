@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Feature tour of the KKStudioNext 0.1.1 closed-test build: a rebuilt studio for Koikatsu scenes.">
+<title>KKStudioNext Feature Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: a studio-style dark page — full-width hero shot, then feature rows (text beside screenshot), closed-test panel last.
+   Single dark look on purpose: it matches the program's own UI. */
+:root {
+  --bg: #15171b;
+  --panel: #1d2026;
+  --line: #2c313a;
+  --ink: #e9ecf1;
+  --muted: #9aa3b1;
+  --go: #35b45a;      /* the studio's active-button green */
+  --sel: #3b7fd0;     /* the studio's selection blue */
+  --warn: #e0a43a;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--sel); }
+img.shot { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); cursor: zoom-in; background: #0d0e11; }
+img.shot:focus-visible, button:focus-visible { outline: 2px solid var(--sel); outline-offset: 3px; }
+
+/* hero */
+header.hero { padding-block: 40px 28px; }
+.badge { display: inline-flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 13px; color: var(--go); border: 1px solid #2c5a3a; background: #17271d; border-radius: 999px; padding: 3px 12px; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--go); }
+.hero h1 { font-size: clamp(36px, 6vw, 64px); letter-spacing: -0.02em; margin-top: 16px; line-height: 1.05; }
+.hero h1 span { color: var(--go); }
+.hero .lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 62ch; margin-top: 14px; }
+.hero figure { margin: 28px 0 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 20px; }
+.fact { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.fact b { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.fact span { font-weight: 500; }
+
+/* sections */
+section.feature { padding-block: 44px; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.row.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.row.flip .text { order: 2; }
+.text { min-width: 0; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--go); }
+.text h2 { font-size: clamp(24px, 3vw, 32px); margin-top: 6px; line-height: 1.2; }
+.text p { color: var(--muted); margin-top: 12px; max-width: 60ch; }
+.text ul { margin: 14px 0 0; padding-left: 18px; color: var(--ink); }
+.text li { margin: 6px 0; }
+.text li::marker { color: var(--go); }
+.plugin { font-family: var(--mono); font-size: 13px; color: var(--ink); background: #252a33; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.shots { display: grid; gap: 12px; min-width: 0; }
+.shots.two { grid-template-columns: 1fr 1fr; }
+figure { margin: 0; min-width: 0; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+
+/* closed test */
+section.test { padding-block: 48px 56px; border-top: 1px solid var(--line); }
+.testbox { background: var(--panel); border: 1px solid #2c5a3a; border-radius: 12px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.testbox h2 { font-size: clamp(26px, 3.4vw, 36px); }
+.testbox p { color: var(--muted); margin-top: 10px; }
+.testbox h3 { font-size: 17px; margin-bottom: 8px; }
+.testbox ol, .testbox ul { margin: 0; padding-left: 20px; }
+.testbox li { margin: 6px 0; }
+code { font-family: var(--mono); font-size: 13px; background: #252a33; border-radius: 4px; padding: 1px 5px; word-break: break-all; }
+footer { padding-block: 24px 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; background: rgba(8, 9, 11, 0.92); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 50; cursor: zoom-out; }
+.lb img { max-width: 100%; max-height: 100%; border-radius: 6px; }
+
+@media (max-width: 860px) {
+  .row, .row.flip, .testbox { grid-template-columns: 1fr; }
+  .row.flip .text { order: 0; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .shots.two, .gallery { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  img.shot { transition: border-color 0.15s; }
+  img.shot:hover { border-color: var(--sel); }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">Early Access 0.1.1 · closed test</span>
+    <h1>KKStudio<span>Next</span></h1>
+    <p class="lede">A rebuilt studio for Koikatsu scenes. It opens the scene cards, character cards and zipmods you already have, and brings the plugins you rely on into one program with one interface.</p>
+    <figure><img class="shot" src="img/hero.jpg" alt="A character on the live stage map, with the studio's toolbar and Workspace panel" width="1400" height="788"></figure>
+    <div class="facts">
+      <div class="fact"><b>Engine</b><span>Unity 6, URP renderer</span></div>
+      <div class="fact"><b>Needs</b><span>Koikatsu installed, Windows 10/11 64-bit</span></div>
+      <div class="fact"><b>Your game</b><span>Read only, never written to</span></div>
+      <div class="fact"><b>Interface</b><span>English, 日本語, 繁體中文, 简体中文</span></div>
+    </div>
+  </header>
+
+  <section class="feature">
+    <div class="text">
+      <span class="kicker">Your scenes, as they are</span>
+      <h2>Load the scenes you already made</h2>
+      <p>KKStudioNext reads Koikatsu scene cards directly, together with their plugin data and the zipmods in your game folder. Scenes from Koikatsu Sunshine open too. Data the studio does not edit is written back unchanged when you save, so a scene round-trips without losing anything.</p>
+    </div>
+    <div class="gallery">
+      <figure><img class="shot" src="img/room.jpg" alt="Two characters in a bedroom map" width="1400" height="788" loading="lazy"><figcaption>Room map, two characters</figcaption></figure>
+      <figure><img class="shot" src="img/park.jpg" alt="Two characters in a park at night" width="1400" height="788" loading="lazy"><figcaption>Park at night</figcaption></figure>
+      <figure><img class="shot" src="img/library.jpg" alt="A character in the library map" width="1400" height="788" loading="lazy"><figcaption>Library</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row">
+      <div class="text">
+        <span class="kicker">Workspace</span>
+        <h2>Find anything in a busy scene</h2>
+        <p>The Workspace keeps Koikatsu's tree of folders, characters and items, and adds what large scenes need.</p>
+        <ul>
+          <li>Search the tree, and search the item, map and BGM lists by name</li>
+          <li>Rename, drag to re-parent, undo and redo</li>
+          <li>Dockable panels: move, float or reset the layout</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/workspace.jpg" alt="Workspace panel with its search field" width="1400" height="788" loading="lazy"><figcaption>Workspace with search</figcaption></figure>
+        <figure><img class="shot" src="img/search.jpg" alt="Item list filtered by a search word" width="1000" height="560" loading="lazy"><figcaption>Searching the item list</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row flip">
+      <div class="text">
+        <span class="kicker">Pseudo Maker</span>
+        <h2>Edit characters without leaving the studio</h2>
+        <p>Change body, face, hair, clothes and accessories of a character that is already posed in your scene. Changes show at once; save them back into the scene or out to a card.</p>
+        <ul>
+          <li>Thumbnail pickers for hair, clothes and accessories</li>
+          <li>Accessory parent and bone placement</li>
+          <li>Jump from any colour or texture row to the <span class="plugin">Material Editor</span> entry for it</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/maker_body.jpg" alt="Pseudo Maker body page with sliders and colours" width="1400" height="788" loading="lazy"><figcaption>Body page</figcaption></figure>
+        <div class="shots two">
+          <figure><img class="shot" src="img/maker_hair.jpg" alt="Hair picker with thumbnails" width="1400" height="788" loading="lazy"><figcaption>Hair picker</figcaption></figure>
+          <figure><img class="shot" src="img/maker_me.jpg" alt="Material Editor opened from the Pseudo Maker" width="1400" height="788" loading="lazy"><figcaption>Material Editor link</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row">
+      <div class="text">
+        <span class="kicker">Posing</span>
+        <h2>Pose tools in one place</h2>
+        <p>The pose and body plugins people install for Studio are built in and read their data from your existing scenes.</p>
+        <ul>
+          <li><span class="plugin">KKPE</span> blend shapes, joints, dynamic bones and colliders, with drag handles on the face</li>
+          <li><span class="plugin">KKABMX</span> bone scaling</li>
+          <li><span class="plugin">Adv IK</span> and Accessory States panels</li>
+          <li>GuideObject Picker for quick selection of rig handles</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <div class="shots two">
+          <figure><img class="shot" src="img/kkpe.jpg" alt="Pose Editor (KKPE) mouth bone controls" width="850" height="650" loading="lazy"><figcaption>Pose Editor: fine mouth bones</figcaption></figure>
+          <figure><img class="shot" src="img/abmx.jpg" alt="Bone window for scaling body parts" width="800" height="600" loading="lazy"><figcaption>Bone scaling</figcaption></figure>
+        </div>
+        <figure><img class="shot" src="img/advik.jpg" alt="Adv IK panel next to the characters" width="1400" height="788" loading="lazy"><figcaption>Adv IK</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row flip">
+      <div class="text">
+        <span class="kicker">Soft body</span>
+        <h2>Breast and butt physics with presets</h2>
+        <p>A new soft-body solver replaces the separate jiggle plugins. Pick a preset per clothing state, or open the advanced view to set softness, weight and bounce per side. Scenes made with the original physics keep their look under the "KK legacy" preset.</p>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/softbody.jpg" alt="Soft body panel with clothing state presets and sliders" width="1400" height="788" loading="lazy"><figcaption>Soft body, simple view</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row">
+      <div class="text">
+        <span class="kicker">Timeline</span>
+        <h2>Keyframes and clips on one timeline</h2>
+        <p>Timeline scenes play as they did in Koikatsu. On top of keyframes there are clip lanes for VMD motion, VMD camera and audio, so dance and camera files sit next to your own animation.</p>
+        <ul>
+          <li>Key the selected object, snap, loop, curves per key</li>
+          <li>VMD motion and morph clips, MMD camera with follow</li>
+          <li>Audio clips with waveform</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/timeline.jpg" alt="Timeline panel with keyframes" width="1400" height="788" loading="lazy"><figcaption>Keyframe tracks</figcaption></figure>
+        <figure><img class="shot" src="img/tlclips.jpg" alt="Timeline clip lanes with VMD dance, camera and audio" width="1400" height="315" loading="lazy"><figcaption>Clip lanes: VMD dance, camera, audio</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row flip">
+      <div class="text">
+        <span class="kicker">Light and effects</span>
+        <h2>Lighting you can see change</h2>
+        <p>Character light, map light, item lights and screen effects are edited live in docked panels. Values saved by the lighting plugins in your scenes are read and kept.</p>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/light.jpg" alt="Character light settings panel" width="1400" height="788" loading="lazy"><figcaption>Character light</figcaption></figure>
+        <figure><img class="shot" src="img/effects.jpg" alt="Screen effects panel with a bright light item" width="1400" height="788" loading="lazy"><figcaption>Screen effects</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row">
+      <div class="text">
+        <span class="kicker">Text and sound</span>
+        <h2>Captions and audio inside the scene</h2>
+        <p>Add text objects with your own fonts, colours and outlines, and key them on the timeline. Scene sounds are kept in the scene file so it plays the same on another PC.</p>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/text.jpg" alt="Text objects in the room with the text panel open" width="1400" height="788" loading="lazy"><figcaption>Text objects</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row flip">
+      <div class="text">
+        <span class="kicker">Video export</span>
+        <h2>Record straight to video</h2>
+        <p>Export the timeline as MP4, WebM, MOV, GIF, WebP or an image sequence, up to 4K, with a transparent background if you want one. FFmpeg (LGPL build) is included.</p>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/video.jpg" alt="Video Export window with resolution and frame rate options" width="800" height="700" loading="lazy"><figcaption>Video Export</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row">
+      <div class="text">
+        <span class="kicker">Cards and files</span>
+        <h2>Cards sorted by your own folders</h2>
+        <p>The character and outfit lists show your sub-folders as a tree instead of one long list. Search covers all sub-folders, favourites are one click away, and the list refreshes when you add files.</p>
+        <ul>
+          <li>Drag a scene card from Explorer onto the window to open it</li>
+          <li>Drag a character card to add it, or to replace the selected character</li>
+          <li>Drag an outfit card onto the selected character</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/cards.jpg" alt="Female card list with the folder tree beside it (names blurred)" width="800" height="600" loading="lazy"><figcaption>Folder tree beside the card list (card and folder names blurred)</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row flip">
+      <div class="text">
+        <span class="kicker">When something is missing</span>
+        <h2>A load report that says what to fix</h2>
+        <p>Missing or broken zipmods, plugin data the studio does not support yet, and duplicate mods are listed after each load, with what happened and how to fix it. Copy the list as text or the GUIDs to look the mods up.</p>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/env.jpg" alt="Load report window listing scene notices and a broken zipmod (file paths blurred)" width="1000" height="600" loading="lazy"><figcaption>Load report (file paths blurred)</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="row">
+      <div class="text">
+        <span class="kicker">Help built in</span>
+        <h2>A manual one key away</h2>
+        <p>Press F1 or a "?" button for the operation manual, with search. Toggles and mode buttons explain themselves when you hover over them.</p>
+      </div>
+      <div class="shots">
+        <figure><img class="shot" src="img/manual.jpg" alt="Operation manual window with chapters and search" width="1400" height="788" loading="lazy"><figcaption>Operation manual</figcaption></figure>
+        <figure><img class="shot" src="img/hover.jpg" alt="A hover help bubble over an Adv IK control" width="800" height="450" loading="lazy"><figcaption>Hover help</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="test">
+    <div class="testbox">
+      <div>
+        <span class="kicker">Closed test</span>
+        <h2>Help test the early access build</h2>
+        <p>KKStudioNext is in a closed test before early access. It is planned as a paid release.</p>
+        <p>We are looking for creators who publish their Koikatsu Studio work on pixiv or Patreon: illustrations, animations or scenes. Your own scenes, with the mods and plugins you really use, are the best test material we can get.</p>
+        <p><b>To join:</b> send a Discord direct message to <b>mlcmlc</b> (the developer, HitoriMmc) with a link to your pixiv or Patreon page.</p>
+      </div>
+      <div>
+        <h3>What you need</h3>
+        <ul>
+          <li>Windows 10 or 11, 64-bit</li>
+          <li>Koikatsu installed on the same PC (the studio uses the game's files)</li>
+          <li>About 300 MB of disk space</li>
+        </ul>
+        <h3 style="margin-top:18px">Reporting a bug</h3>
+        <ol>
+          <li>What you did, what you expected, what happened</li>
+          <li>The log of that run: <code>%USERPROFILE%\AppData\LocalLow\HitoriMmc\KKStudioNext\Player.log</code> (send it right away, the next start replaces it)</li>
+          <li>If a scene loads wrong: the scene card and a screenshot</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">KKStudioNext 0.1.1 · Screenshots from the closed-test build. Not affiliated with or endorsed by ILLUSION. Koikatsu is required and is not included.</div>
+</footer>
+
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""></div>
+<script>
+(function () {
+  var lb = document.getElementById('lb'), img = document.getElementById('lbimg');
+  document.querySelectorAll('img.shot').forEach(function (s) {
+    s.tabIndex = 0;
+    function open() { img.src = s.src; img.alt = s.alt; lb.hidden = false; }
+    s.addEventListener('click', open);
+    s.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+  });
+  lb.addEventListener('click', function () { lb.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+})();
+</script>
+
+</body>
+</html>
